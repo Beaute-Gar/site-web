@@ -1,0 +1,10 @@
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.getElementById('bg'),x=c.getContext('2d');
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+const P=Array.from({length:50},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,a:Math.random()-.5,b:Math.random()-.5}));
+(function draw(){x.clearRect(0,0,c.width,c.height);P.forEach((p,i)=>{p.x=(p.x+p.a*.5+c.width)%c.width;p.y=(p.y+p.b*.5+c.height)%c.height;x.fillStyle='#22d3ee';x.fillRect(p.x,p.y,2,2);
+P.slice(i+1).forEach(q=>{const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle=`rgba(30,107,255,${.5-d/240})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}})});requestAnimationFrame(draw)})();
+addEventListener('click',e=>{for(let i=0;i<10;i++){const s=document.createElement('span');s.className='drop';s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--x:${Math.random()*90-45}px`;document.body.append(s);setTimeout(()=>s.remove(),900)}});
+const words=['tendance','virales','à votre image'],el=document.getElementById('typed');let w=0,n=0,back=false;
+(function type(){el.textContent=words[w].slice(0,n);let t=back?50:100;if(!back&&n===words[w].length){back=true;t=1500}else if(back&&n===0){back=false;w=(w+1)%words.length}else n+=back?-1:1;setTimeout(type,t)})();
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=scrollY/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true});})();
